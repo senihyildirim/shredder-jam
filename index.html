@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#e2effd">
+  <meta name="description" content="Shredder Jam: shred the coloured blocks and send the pieces round the belt into the holes of their colour. Fill every hole before the belt jams.">
+  <title>Shredder Jam</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffc531'/%3E%3Crect x='12' y='10' width='18' height='18' rx='4' fill='%23f5384f'/%3E%3Crect x='34' y='10' width='18' height='18' rx='4' fill='%232f8dff'/%3E%3Ccircle cx='23' cy='44' r='11' fill='%23b9c4d4'/%3E%3Ccircle cx='41' cy='44' r='11' fill='%23b9c4d4'/%3E%3Ccircle cx='23' cy='44' r='4' fill='%2356647e'/%3E%3Ccircle cx='41' cy='44' r='4' fill='%2356647e'/%3E%3C/svg%3E">
+  <link rel="preload" href="vendor/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="frame" class="in-menu">
+
+      <canvas id="gl"></canvas>
+      <canvas id="fx"></canvas>
+
+      <div id="hud-top">
+        <button id="btn-settings" type="button" aria-label="Settings">
+          <svg viewBox="-12 -12 24 24" aria-hidden="true">
+            <g fill="currentColor">
+              <circle r="7.2"/>
+              <rect x="-2.1" y="-10.6" width="4.2" height="21.2" rx="1.2"/>
+              <rect x="-2.1" y="-10.6" width="4.2" height="21.2" rx="1.2" transform="rotate(45)"/>
+              <rect x="-2.1" y="-10.6" width="4.2" height="21.2" rx="1.2" transform="rotate(90)"/>
+              <rect x="-2.1" y="-10.6" width="4.2" height="21.2" rx="1.2" transform="rotate(135)"/>
+            </g>
+            <circle r="3.1" fill="#fff"/>
+          </svg>
+        </button>
+        <div class="level-pill" id="level-name">Level 1</div>
+        <div class="coin-pill"><i class="coin"></i><span id="coins">500</span></div>
+      </div>
+
+      <div id="hint"><span id="hint-text"></span></div>
+      <div id="hand" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <g fill="#fff" stroke="#2c3e5c" stroke-width="3" stroke-linejoin="round">
+            <rect x="12" y="30" width="38" height="30" rx="13"/>
+            <rect x="18" y="4" width="12" height="40" rx="6"/>
+          </g>
+          <rect x="19.5" y="26" width="9" height="20" fill="#fff"/>
+        </svg>
+      </div>
+
+      <section id="menu" class="screen">
+        <div class="menu-head">
+          <h1 class="logo"><span class="logo-color"><b>S</b><b>h</b><b>r</b><b>e</b><b>d</b><b>d</b><b>e</b><b>r</b></span> Jam</h1>
+          <p class="tagline">Shred the blocks. Fill every hole.</p>
+        </div>
+        <div class="level-list" id="level-list"></div>
+      </section>
+
+      <section id="modal-win" class="modal">
+        <div class="card">
+          <h2>ALL SHREDDED!</h2>
+          <p id="win-text">Every hole is full.</p>
+          <div class="reward"><i class="coin"></i><span id="win-reward">+50</span></div>
+          <button id="win-next" class="btn primary" type="button">NEXT LEVEL</button>
+          <button id="win-replay" class="btn secondary" type="button">REPLAY</button>
+          <button id="win-home" class="btn ghost" type="button">HOME</button>
+        </div>
+      </section>
+
+      <section id="modal-fail" class="modal">
+        <div class="card fail">
+          <h2>JAMMED!</h2>
+          <p id="fail-text">The belt is full.</p>
+          <button id="fail-retry" class="btn primary" type="button">TRY AGAIN</button>
+          <button id="fail-home" class="btn ghost" type="button">HOME</button>
+        </div>
+      </section>
+
+      <section id="modal-settings" class="modal">
+        <div class="card">
+          <h2>PAUSED</h2>
+          <button id="set-resume" class="btn primary" type="button">RESUME</button>
+          <button id="set-sound" class="btn secondary" type="button">SOUND: ON</button>
+          <button id="set-restart" class="btn secondary" type="button">RESTART LEVEL</button>
+          <button id="set-home" class="btn ghost" type="button">HOME</button>
+        </div>
+      </section>
+
+      <div id="sim-report" class="modal"></div>
+      <div id="loading">Loading…</div>
+    </div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
