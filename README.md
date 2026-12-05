@@ -8,6 +8,8 @@ room. A hole that holds eighteen pieces leaves and the next one of its lane
 moves up. Fill every hole before the belt is full of pieces that have nowhere
 to go.
 
+**Play:** https://senihyildirim.github.io/shredder-jam/
+
 Three levels: Easy, Medium and Hard.
 
 ## Run locally
